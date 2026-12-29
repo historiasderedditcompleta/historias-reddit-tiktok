@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>TikTok OAuth Callback</title>
+  <style>
+    body { font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+    code { display: block; padding: 12px; background: #f3f4f6; word-break: break-all; margin: 12px 0; }
+    button { padding: 8px 14px; margin-right: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Autorizacion de TikTok recibida</h2>
+  <p>Codigo OAuth:</p>
+  <code id="code">Esperando parametro code...</code>
+  <button onclick="copyText('code')">Copiar codigo</button>
+  <button onclick="copyText('url')">Copiar URL completa</button>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code") || params.get("error_description") || "No se recibio ningun codigo";
+    document.getElementById("code").textContent = code;
+    function copyText(type) {
+      const value = type === "code" ? code : window.location.href;
+      navigator.clipboard.writeText(value);
+      alert("Copiado");
+    }
+  </script>
+</body>
+</html>
